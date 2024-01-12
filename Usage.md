@@ -23,29 +23,34 @@ public class PricingConfiguration extends PricingContext {
 
     @Override
     public String getJwtSecret(){
-        // This method must return the JWT secret that should be used to create tokens
+        /* This method must return the JWT secret that should be used to
+        create tokens */
     }
 
     @Override
     public String getConfigFilePath(){
-        // This method must return the configuration file path relative to the resources folder
+        /* This method must return the configuration file path relative to the
+        resources folder */
     }
 
     @Override
     public Object getUserAuthorities() {
-        // This method should return the object used inside the application to determine the authority of the user inside the JWT.
+        // This method should return the object used inside the application to
+        // determine the authority of the user inside the JWT.
     }
 
     @Override
     public Map<String, Object> getUserContext() {
-        // This method should return the user context that will be used to evaluate the pricing plan.
-        // It should be considered which users has accessed the service and what information is available.
+        /* This method should return the user context that will be used to
+        evaluate the pricing plan. It should be considered which users has
+        accessed the service and what information is available. */
     }
 
     @Override
     public String getUserPlan() {
-        // This method should return the plan name of the current user.
-        // With this information, the library will be able to build the Plan object of the user from the configuration.
+        /* This method should return the plan name of the current user. With
+        this information, the library will be able to build the Plan object of
+        the user from the configuration.*/
     }
 
 }
@@ -102,14 +107,12 @@ on the client side of the application and returns the new version.
 The following snippet is an example of this method:
 
 ```java
-// ...
-
-String firstToken = pricingEvaluatorUtil.generateUserToken();
-String newToken = pricingEvaluatorUtil.addExpressionToToken(firstToken, "feature1", "userContext['feature1use'] < planContext['feature1']");
+String token = pricingEvaluatorUtil.generateUserToken();
+String newToken = pricingEvaluatorUtil.addExpressionToToken(token,
+                  "feature1",
+                  "userContext['feature1use'] < planContext['feature1']");
 
 Map<String, Map<String, Object>> features = jwtUtils.getFeaturesFromJwtToken(newToken);
-
-// ...
 ```
 
 Considering just two NUMERIC features, this function could have generated a JWT
@@ -260,9 +263,9 @@ Restriction:
 
 ### Delete a feature from configuration
 
-´´´java
+```java
 void removeFeatureFromConfiguration(String name)
-´´´
+```
 
 Removes a feature from the pricing configuration. It also removes the feature
 from all the plans that include it.
